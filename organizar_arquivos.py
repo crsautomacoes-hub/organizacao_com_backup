@@ -13,6 +13,10 @@ diretorio_arquivos = diretorio_atual / 'arquivos_desafio'
 diretorio_organizado = diretorio_atual / 'arquivos_organizados'
 diretorio_organizado.mkdir(exist_ok=True)
 
+# Define a pasta de backup
+pasta_backups = diretorio_atual / 'backups'
+pasta_backups.mkdir(exist_ok=True)
+
 # Itera sobre cada arquivo
 for arquivo in diretorio_arquivos.glob('*'):
     if arquivo.is_file: #verifica se é um arquivo
@@ -22,3 +26,9 @@ for arquivo in diretorio_arquivos.glob('*'):
         shutil.copy(diretorio_arquivos / arquivo, diretorio_organizado / pasta_extensão) # Copia os arquivos da pasta atual para a pasta destino
 
 # Adiocionar backup dos arquivos
+
+# Obter a data atual para nomear a pasta de backup
+nome_backup = datetime.datetime.now().strftime('%Y_%m_%d')
+
+# Criar backup em arquivo compactado
+shutil.make_archive(pasta_backups / nome_backup, 'zip', diretorio_organizado)
