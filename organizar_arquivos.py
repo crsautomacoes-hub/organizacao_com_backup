@@ -20,3 +20,5 @@ for arquivo in diretorio_arquivos.glob('*'):
         pasta_extensão = diretorio_organizado / extensao_arquivo # Define a pasta por extensão
         pasta_extensão.mkdir(exist_ok=True) # Cria a pasta caso ela não exista
         shutil.copy(diretorio_arquivos / arquivo, diretorio_organizado / pasta_extensão) # Copia os arquivos da pasta atual para a pasta destino
+
+# Adiocionar backup dos arquivos
